@@ -129,6 +129,7 @@ function setupShot(kind) {
     wireRaceEvents(race);
     race.simulate(Math.floor(40 / STEP), rand);
     race.state = 'racing';
+    race.player.item = 'rocket'; // show the held-item HUD in the action shot
     showToast('Lap 2 of 3 — hold SHIFT to drift, SPACE to fire!', 6);
     requestAnimationFrame(frame);
   } else if (kind === 'end') {

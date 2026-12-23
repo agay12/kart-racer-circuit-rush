@@ -31,7 +31,7 @@ export class Renderer {
 
     const player = race.player;
     // camera: centre on the player, look ahead a little
-    const zoom = this.scale * 0.62;
+    const zoom = this.scale * 0.72;
     this.camX = player.x; this.camY = player.y;
     ctx.save();
     ctx.translate(W / 2, H / 2);
@@ -157,6 +157,7 @@ export class Renderer {
       ctx.save();
       ctx.translate(k.x, k.y);
       ctx.rotate(k.heading);
+      ctx.scale(1.5, 1.5);
       // shadow
       ctx.fillStyle = 'rgba(0,0,0,0.35)';
       ctx.fillRect(-14, -11, 30, 24);
@@ -229,7 +230,7 @@ export class Renderer {
 
     // top-left: lap + place panel
     ctx.fillStyle = PALETTE.panel;
-    roundRect(ctx, pad, pad, px(250), px(86), 10);
+    roundRect(ctx, pad, pad, px(300), px(86), 10);
     ctx.fill();
     ctx.fillStyle = PALETTE.text;
     ctx.font = 'bold ' + px(30) + 'px ' + FONT;
@@ -237,7 +238,7 @@ export class Renderer {
     ctx.fillText('LAP ' + Math.min(player.lap + 1, LAPS) + '/' + LAPS, pad + px(18), pad + px(30));
     ctx.fillStyle = PALETTE.gold;
     ctx.font = 'bold ' + px(34) + 'px ' + FONT;
-    ctx.fillText(ordinal(player.place), pad + px(130), pad + px(30));
+    ctx.fillText(ordinal(player.place), pad + px(170), pad + px(30));
     ctx.fillStyle = PALETTE.muted;
     ctx.font = px(20) + 'px ' + FONT;
     ctx.fillText(formatTime(race.time), pad + px(18), pad + px(62));
@@ -316,16 +317,17 @@ export class Renderer {
     // countdown lights
     if (race.state === 'countdown') {
       const n = Math.ceil(race.countdown);
+      const cy = H * 0.5 - px(150);
       ctx.fillStyle = PALETTE.panel;
-      roundRect(ctx, W / 2 - px(90), H / 2 - px(70), px(180), px(140), 14);
+      roundRect(ctx, W / 2 - px(90), cy - px(70), px(180), px(140), 14);
       ctx.fill();
       ctx.fillStyle = n <= 1 ? '#5fd08a' : '#e5534b';
       ctx.font = 'bold ' + px(64) + 'px ' + FONT;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(String(Math.max(n, 1)), W / 2, H / 2 - px(16));
+      ctx.fillText(String(Math.max(n, 1)), W / 2, cy - px(16));
       ctx.fillStyle = PALETTE.muted;
       ctx.font = px(20) + 'px ' + FONT;
-      ctx.fillText('ARROWS / WASD drive · SHIFT drift · SPACE item', W / 2, H / 2 + px(44));
+      ctx.fillText('ARROWS / WASD drive · SHIFT drift · SPACE item', W / 2, cy + px(44));
     }
 
     // event toast (last race message)
